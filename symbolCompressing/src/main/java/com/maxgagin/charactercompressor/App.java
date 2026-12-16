@@ -159,6 +159,9 @@ public class App extends Application {
             
             raw_list.set(j, (byte)((byte)raw_list.get(j) - 96)); raw_list.set(j+1, (byte)((byte)raw_list.get(j+1) - 96));
             
+            System.out.println(raw_list.get(j).toString());
+            System.out.println(raw_list.get(j+1).toString());
+            
             the_list[i] = (short)((byte)raw_list.get(j) * 29 + ((byte)raw_list.get(j+1)));
             
             System.out.println(the_list[i]);
@@ -193,9 +196,7 @@ public class App extends Application {
         short[] the_list = new short[128];
         char[] char_list = new char[128];
         short i = 0;
-        short j = 0;
         short m = 0;
-        short n;
         
         String raw_s = field.getText();
         char[] megaraw_list = raw_s.toCharArray();
@@ -218,6 +219,11 @@ public class App extends Application {
             the_list[i] = (short)((short)raw_list.get(m) / (short)29);
             the_list[i+1] = (short)((short)raw_list.get(m) % (short)29);
             
+            if (the_list[i+1] == 0){
+                the_list[i]--;
+                the_list[i+1] = 29;
+            }
+            
             System.out.println("flag4");
             System.out.println(the_list[i]);
             System.out.println(the_list[i+1]);
@@ -231,7 +237,7 @@ public class App extends Application {
             if((int)the_list[i] == 123) {the_list[i] = 32;} //space from alphabet
             if((int)the_list[i+1] == 123) {the_list[i+1] = 32;}
             
-            if((int)the_list[i] == 125) {the_list[i] = 46;} //space from alphabet
+            if((int)the_list[i] == 125) {the_list[i] = 46;} //. from alphabet
             if((int)the_list[i+1] == 125) {the_list[i+1] = 46;}
             
             System.out.println("flag5");
